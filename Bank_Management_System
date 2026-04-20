@@ -1,3 +1,6 @@
+from unicodedata import name
+
+
 class Bank:  
     def __init__(self, name,Pan,Loc,balance):
         self.name = name
@@ -20,13 +23,14 @@ def view():
    name=input("Enter Your Name: ")
    pan=input("Enter Your Pan Card Number:")
    for i in Account:    
-        if i.name ==name and i.Pan == pan:
+         if i.name==name and i.Pan == pan:
             print("Name:",i.name)
             # print("Pan Card Number:",i.Pan)
             print("Location:",i.Loc)
             print("Balance:",i.Balance)
-        else:
-            print("Account Not Found")
+            break
+   else:
+        print("Account Not Found")
 
 def deposite():
    name=input("Enter Your Name: ")
@@ -69,7 +73,7 @@ def interest():
             amount=float(input("Enter the Amount: "))
             
             time=float(input("Enter the Time in Years:"))
-            interest=amount*5*time/12/100
+            interest=(amount*5*time)/100
             print("Your Interest is",interest)
         else:
             print("Account Not Found")
